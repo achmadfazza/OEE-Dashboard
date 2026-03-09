@@ -13,6 +13,9 @@ import YearPickerModal from "./components/YearPickerModal";
 import { BarChart } from "../plants-detail/components/BarChart";
 import { YearTotalBarChart } from "./components/YearTotalBarChart";
 
+// coba line chart 
+import RealtimeMqttLineChart from "../plants/components/RealtimeMqttLineCharts";
+
 export default function PlantDetailPage() {
   const { id } = useParams<{ id: string }>();
   const slug = String(id ?? "");
@@ -75,7 +78,7 @@ export default function PlantDetailPage() {
   // =========================
   // Layout sizing (mirip RN)
   // =========================
-  const PAGER_H = isLandscape ? 410 : 425;
+  const PAGER_H = isLandscape ? 500 : 500;
 
   // =========================
   // Pager state
@@ -133,7 +136,7 @@ export default function PlantDetailPage() {
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
               <div className="text-white text-xl font-extrabold">{plantName}</div>
-              <div className="text-white/65 mt-1">Dashboard OEE &amp; CU</div>
+              <div className="text-white/65 mt-1">Dashboard Monitoring Speed Diapers &amp; Napkins </div>
             </div>
 
             <button
@@ -176,7 +179,7 @@ export default function PlantDetailPage() {
         {isLandscape ? (
           <div className="mx-auto space-y-4" style={{ width: 600 }}>
             <MetricPagerCard
-              title="Overall Equipment Effectiveness"
+              title="Speed Machine Napkins"
               isLandscape={true}
               primary={primary}
               pageBg={pageBg}
@@ -195,21 +198,33 @@ export default function PlantDetailPage() {
               }
               monthly2={null /* landscape gak butuh monthly2 */}
               yearly={
-                <YearTotalBarChart
-                  title="YTD OEE (%)"
-                  data={ytdSeries as any}
-                  metric="oee"
-                  mode="avg"
-                  ignoreZero
-                  years={ytdYears}
-                  yDomain={[10, 100]}
-                  theme={{
-                    barStart: "#22c55e",
-                    barEnd: "#22c55e33",
-                    labelDark: "white",
-                    labelLight: "black",
-                  }}
-                  ketYTD={ket_ytd_oee}
+                // <YearTotalBarChart
+                //   title="YTD OEE (%)"
+                //   data={ytdSeries as any}
+                //   metric="oee"
+                //   mode="avg"
+                //   ignoreZero
+                //   years={ytdYears}
+                //   yDomain={[10, 100]}
+                //   theme={{
+                //     barStart: "#22c55e",
+                //     barEnd: "#22c55e33",
+                //     labelDark: "white",
+                //     labelLight: "black",
+                //   }}
+                //   ketYTD={ket_ytd_oee}
+                // />
+                <RealtimeMqttLineChart
+                  title="Trend Speed Machine"
+                  brokerUrl="ws://172.17.173.164:443"
+                  historyBaseUrl="http://172.17.173.164:1880"
+                  topic="AMG/Speed/Line8"
+                  // username="user"
+                  // password="pass"
+                  maxPoints={120}
+                  windowMinutes={10}
+                  height={320}
+                  lineName="Speed Line"
                 />
               }
             />
@@ -282,21 +297,33 @@ export default function PlantDetailPage() {
               height={PAGER_H}
               monthly1={
                 selectedYear && yearData.length > 0 ? (
-                  <BarChart
-                    data={yearData1}
-                    metric="oee"
-                    title={`OEE (%) vs Target (${selectedYear})`}
-                    theme={{
-                      primary,
-                      barStart: "#22c55e",
-                      barEnd: "#22c55e33",
-                      targetLine: "#ff0004ff",
-                      targetLineDark: "#ffffff",
-                    }}
-                    targetLabelPos="right"
-                    targetLabelOffsetX={-5}
-                    yDomain={[0, 100]}
-                    ketKpi={ket_mounth_oee}
+                  // <BarChart
+                  //   data={yearData1}
+                  //   metric="oee"
+                  //   title={`OEE (%) vs Target (${selectedYear})`}
+                  //   theme={{
+                  //     primary,
+                  //     barStart: "#22c55e",
+                  //     barEnd: "#22c55e33",
+                  //     targetLine: "#ff0004ff",
+                  //     targetLineDark: "#ffffff",
+                  //   }}
+                  //   targetLabelPos="right"
+                  //   targetLabelOffsetX={-5}
+                  //   yDomain={[0, 100]}
+                  //   ketKpi={ket_mounth_oee}
+                  // />
+                  <RealtimeMqttLineChart
+                    title="Trend Speed Machine"
+                    brokerUrl="ws://172.17.173.164:443"
+                    historyBaseUrl="http://172.17.173.164:1880"
+                    topic="AMG/Speed/Line8"
+                    // username="user"
+                    // password="pass"
+                    maxPoints={120}
+                    windowMinutes={10}
+                    height={320}
+                    lineName="Speed Line"
                   />
                 ) : (
                   <div className="p-4 text-white font-extrabold">No data available</div>
