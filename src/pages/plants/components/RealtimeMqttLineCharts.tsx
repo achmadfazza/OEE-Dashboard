@@ -27,7 +27,7 @@ type ChartPoint = {
     ts: number;
 };
 
-type ChartMode = "realtime" | "1h" | "6h" | "12h";
+type ChartMode = "realtime" | "1h" | "6h" | "12h"| "24h";
 
 interface HistoryApiResponse {
     data?: Array<{
@@ -249,13 +249,21 @@ export default function RealtimeMqttLineChart({
         return data[data.length - 1].value;
     }, [data]);
 
+    const myStyle: React.CSSProperties = {
+        width: "100%",
+        height,
+        background: "rgba(255,255,255,0.02)",   
+        marginLeft: -8 ,
+        marginRight: 0,
+};
+
     return (
         <div
             style={{
                 width: "100%",
                 background: "rgba(255,255,255,0.02)",
                 borderRadius: 12,
-                padding: 16,
+                padding: 5,
                 boxShadow: "0 2px 10px rgba(0,0,0,0.08)",
                 color: "white"
             }}
@@ -288,7 +296,7 @@ export default function RealtimeMqttLineChart({
                 </div>
             </div>
 
-            <div style={{ width: "100%", height }}>
+            <div style={myStyle}>
                 <ResponsiveContainer width="100%" height="100%">
                     <LineChart
                         data={data}
@@ -327,7 +335,7 @@ export default function RealtimeMqttLineChart({
                     </LineChart>
                 </ResponsiveContainer>
             </div>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <div style={{ display: "flex", gap: 8, }}>
                 <button
                     onClick={() => setMode("realtime")}
                     style={{
@@ -382,6 +390,20 @@ export default function RealtimeMqttLineChart({
                     }}
                 >
                     12H
+                </button>
+
+                <button
+                    onClick={() => setMode("24h")}
+                    style={{
+                        padding: "8px 12px",
+                        borderRadius: 8,
+                        border: "1px solid #ccc",
+                        background: mode === "24h" ? "#1677ff" : "#f3f3f3",
+                        color: mode === "24h" ? "#fff" : "#000",
+                        cursor: "pointer",
+                    }}
+                >
+                    24H
                 </button>
             </div>
 
